@@ -90,17 +90,36 @@ td:first-child,th:first-child{text-align:left}
 .backLink:focus-visible{outline:3px solid #f49d44}
 .testing .backLink{display:none}
 @media(max-width:480px){.backLink{font-size:13px;padding:6px 4px}body:not(.testing) .guideBtn{font-size:14px;padding:6px 4px}body:not(.testing) header{gap:6px}}
+.lastCard{background:white;border:1px solid #dfe2e7;border-radius:20px;padding:22px 26px;margin:0 0 32px;box-shadow:0 8px 24px #24325506}
+.lastHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lastTitle{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lastBadge{font-size:12px;padding:3px 10px;border-radius:999px;background:#edf1ff;color:#304caa;font-weight:bold}
+.lastBody{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.lastScore{min-width:170px}
+.lastScore strong{display:block;font-size:clamp(30px,4vw,42px);line-height:1.15;color:#3459ed;letter-spacing:-.03em}
+.lastMeta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:#445067;margin-bottom:12px}
+.lastDomains{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 14px}
+.lastDom{font-size:13px;color:#445067}
+.lastDom div{display:flex;justify-content:space-between;gap:6px;font-variant-numeric:tabular-nums}
+.lastDom .track{height:6px;margin:5px 0 0}
+.lastClear{font-size:13px;color:#657087;padding:4px 8px}
+@media(max-width:760px){
+ .lastCard{padding:18px 16px;margin:0 0 22px}
+ .lastBody{grid-template-columns:1fr;gap:14px}
+ .lastDomains{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 <header><button class="brand" onclick="home()"><i class="logo"></i>WordStep</button><a class="backLink" href="../">← 学习可视化</a><button class="guideBtn" aria-label="测试说明" onclick="guideOpen()"><span>测试说明　</span>ⓘ</button>
 <div id="timers" hidden role="timer" aria-label="答题计时">
   <div class="elapsed">总用时 <b id="elapsed">00:00</b></div>
   <div id="countdown"><span>本题剩余</span><strong id="seconds">10</strong><span>秒</span></div>
 </div></header>
-<main id="app"><div class="hero"><section><div class="tag">英语词汇量自测</div><h1>你的英语词汇量<br>有<em>多少？</em></h1><p>每题限时 10 秒，从四个中文释义中选出答案。<br>超时按“不会”计，自动进入下一题。</p><button class="primary" id="start" onclick="begin()">开始测试 <b>→</b></button><div id="resume"></div><div class="muted" style="margin-top:12px">可离线使用 · 刷新或关闭后清空记录</div></section>
+<main id="app"><div class="hero"><section><div class="tag">英语词汇量自测</div><h1>你的英语词汇量<br>有<em>多少？</em></h1><p>每题限时 10 秒，从四个中文释义中选出答案。<br>超时按“不会”计，自动进入下一题。</p><button class="primary" id="start" onclick="begin()">开始测试 <b>→</b></button><div id="resume"></div><div class="muted" style="margin-top:12px">可离线使用 · 进度与上次摘要自动保存在本机浏览器</div></section>
 <svg class="art" viewBox="0 0 480 440" aria-hidden="true"><defs><pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#ccd1dc"/></pattern></defs><rect width="480" height="440" fill="url(#dots)"/>
 <g stroke="#19233a" stroke-width="2.8" stroke-linejoin="round"><rect x="124" y="69" width="265" height="330" rx="21" fill="#3459ed" transform="rotate(15 256 234)"/><rect x="80" y="63" width="265" height="330" rx="21" fill="#d5f693" transform="rotate(-13 212 228)"/>
 <g transform="rotate(6 240 210)"><rect x="110" y="42" width="265" height="330" rx="20" fill="#19233a"/><rect x="105" y="36" width="265" height="330" rx="20" fill="#fffef9"/><path d="M105 89H370M105 274H370"/><path fill="#ff805c" stroke-width="4" d="M237 152C159 114 156 208 199 245Q213 257 236 249Q262 259 278 241C324 180 298 124 237 152Z"/><path d="M237 158Q242 133 222 112" fill="none" stroke-width="6" stroke-linecap="round"/><path fill="#a6da66" d="M239 139Q245 104 286 107Q280 138 239 139Z"/><path d="M201 164Q190 171 191 187" stroke="white" stroke-linecap="round" stroke-width="7" fill="none"/><g fill="#19233a" stroke="none"><text x="126" y="69" font-family="monospace" font-size="16">001 / 300</text><text x="238" y="333" text-anchor="middle" font-family="Georgia" font-size="49" font-weight="bold">apple</text><circle cx="341" cy="63" r="7"/></g></g>
 <path fill="#ffdc65" d="M67 35Q69 76 103 81Q71 85 65 126Q60 87 26 81Q62 75 67 35Z"/><path fill="#ffdc65" d="M415 272L425 298L451 306L425 315L415 342L406 315L379 306L406 298Z"/><path d="M393 71l22-30M402 89l36-12" stroke-width="5" stroke-linecap="round"/></g></svg></div>
+<div id="lastSummary"></div>
 <div class="features"><section><i class="icon">◷</i><div><b>最多 300 题</b><p>260 个单词，另有 40 道交叉复测题</p></div></section><section><i class="icon" style="background:#e3f3cb;color:#416b38">↗</i><div><b>何时结束？</b><p>连续 3 题未答对，或整组答对率不超过 60%，测试结束</p></div></section><section><i class="icon" style="background:#ffe7d7;color:#ad5229">▥</i><div><b>四个领域</b><p>对比日常、学术、社会与自然词汇</p></div></section></div></main>
 <dialog id="info" aria-labelledby="guide">
   <div class="row"><h2 id="guide">测试说明</h2><button onclick="info.close()">关闭 ×</button></div>
@@ -109,7 +128,7 @@ td:first-child,th:first-child{text-align:left}
   <p>右上角显示总用时和本题剩余时间。倒计时结束时若未选择，自动按“不会”提交。暂停、查看说明或确认交卷时计时停止，继续后沿用剩余时间。</p>
   <h3>交叉复测</h3>
   <p>第 2 组从第 1 组抽词，此后从前两组抽词。只有首次答对、尚未复测的词才会入选，每个词最多复测一次。两次作答之间至少隔 10 题。复测题混在新题中，答题时不作标记。</p>
-  <p>每次新测试都会打乱组内题序和选项。暂停后继续，题目和选项保持不变。进度和成绩仅在本页临时保留，刷新或关闭即清空。</p>
+  <p>每次新测试都会打乱组内题序和选项。暂停、刷新或关闭页面后可断点继续，题目与选项保持不变。答题进度与上次测试摘要保存在当前浏览器的本地存储（localStorage）中，本次测完后自动覆盖上次摘要。</p>
   <h3>答到什么时候？</h3>
   <p>连续 3 题未答对就立即结束，跨组也连续计数。选错和选“不会”都算未答对，答对一题就清零。</p>
   <p>组末答对率不超过 60% 就停止。新题和复测题都计入本组答对率及连续错误次数。</p>
@@ -188,8 +207,132 @@ function guideOpen(){
   if(active)stopClock();
   info.showModal();
 }
+const PROG_KEY='wordstep.v5.progress',LAST_KEY='wordstep.v5.last';
+function storeGet(key){
+  try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):null}catch{return null}
+}
+function storeSet(key,val){
+  try{localStorage.setItem(key,JSON.stringify(val))}catch{}
+}
+function storeDel(key){
+  try{localStorage.removeItem(key)}catch{}
+}
+function saveProgress(){
+  if(!s||s.done){storeDel(PROG_KEY);return}
+  const extra=ticking!==null?Math.min(limit-s.currentMs,Math.max(0,performance.now()-started)):0;
+  storeSet(PROG_KEY,{
+    v:1,order:s.order,extra:s.extra,a:s.a,run:s.run,
+    elapsedMs:Math.round(s.elapsedMs+extra),
+    currentMs:Math.round(Math.max(0,Math.min(limit-100,s.currentMs+extra))),
+    timeouts:s.timeouts
+  });
+}
+function clearProgress(){storeDel(PROG_KEY)}
+function loadProgress(){
+  const d=storeGet(PROG_KEY);
+  if(!d||d.v!==1||!Array.isArray(d.order)||!Array.isArray(d.a)||!Array.isArray(d.extra))return false;
+  if(!d.order.length||d.order.length>total||d.a.length>=d.order.length)return false;
+  if(d.extra.length!==2||!d.extra.every(x=>Number.isInteger(x)&&x>=0&&x<4))return false;
+  if(!d.a.every(x=>Number.isInteger(x)&&x>=-1&&x<4))return false;
+  const run=Number(d.run);
+  if(!Number.isInteger(run)||run<0||run>=3)return false;
+  const rebuilt=[];
+  for(const entry of d.order){
+    if(!Array.isArray(entry)||entry.length!==6)return false;
+    const [g,source,dom,j,first,perm]=entry;
+    if(!Number.isInteger(g)||g<0||g>=levels.length)return false;
+    if(!Number.isInteger(source)||source<0||source>=levels.length)return false;
+    if(!Number.isInteger(dom)||dom<0||dom>=4)return false;
+    const block=levels[source]?.[dom];
+    if(!block||!Number.isInteger(j)||j<0||j>=block.length)return false;
+    if(!Number.isInteger(first)||first<-1||first>=d.order.length)return false;
+    if(!Array.isArray(perm)||perm.length!==4||!perm.every(k=>Number.isInteger(k)&&k>=0&&k<4))return false;
+    rebuilt.push(unpack(entry));
+  }
+  const timeouts=Array.isArray(d.timeouts)?d.timeouts.filter(i=>Number.isInteger(i)&&i>=0&&i<d.a.length):[];
+  s={
+    order:d.order,extra:d.extra,a:d.a,run,done:false,reason:'',saved:false,
+    elapsedMs:Math.max(0,Number(d.elapsedMs)||0),
+    currentMs:Math.max(0,Math.min(limit-100,Number(d.currentMs)||0)),
+    timeouts
+  };
+  questions=rebuilt;
+  return true;
+}
+function loadLast(){
+  const d=storeGet(LAST_KEY);
+  if(!d||d.v!==1)return null;
+  if(!Number.isFinite(d.vocab)||!Number.isInteger(d.n)||d.n<1||d.n>total)return null;
+  if(!['complete','manual','streak','threshold'].includes(d.reason))return null;
+  if(!Array.isArray(d.domains)||d.domains.length!==4)return null;
+  if(!d.domains.every(pair=>Array.isArray(pair)&&pair.length===2&&Number.isInteger(pair[0])&&Number.isInteger(pair[1])&&pair[0]>=0&&pair[1]>=pair[0]))return null;
+  return {
+    at:Number.isFinite(d.at)?d.at:0,
+    vocab:Math.max(0,Math.min(12000,Math.round(d.vocab))),
+    n:d.n,
+    seen:Number.isInteger(d.seen)?Math.max(0,Math.min(uniqueTotal,d.seen)):0,
+    right:Number.isInteger(d.right)?Math.max(0,d.right):0,
+    bad:Number.isInteger(d.bad)?Math.max(0,d.bad):0,
+    skip:Number.isInteger(d.skip)?Math.max(0,d.skip):0,
+    timeouts:Number.isInteger(d.timeouts)?Math.max(0,d.timeouts):0,
+    elapsedMs:Math.max(0,Number(d.elapsedMs)||0),
+    reason:d.reason,
+    finalGroup:Number.isInteger(d.finalGroup)?Math.max(1,Math.min(levels.length,d.finalGroup)):1,
+    recheckRetained:Number.isInteger(d.recheckRetained)?Math.max(0,d.recheckRetained):0,
+    recheckTotal:Number.isInteger(d.recheckTotal)?Math.max(0,d.recheckTotal):0,
+    domains:d.domains
+  };
+}
+function saveLastSummary(summary){storeSet(LAST_KEY,{v:1,...summary})}
+function clearLast(){
+  if(!confirm('清除保存的上次测试摘要？'))return;
+  storeDel(LAST_KEY);
+  renderLastSummary();
+}
+function formatDate(ts){
+  if(!ts)return '';
+  const dt=new Date(ts);
+  if(Number.isNaN(dt.getTime()))return '';
+  const p=v=>String(v).padStart(2,'0');
+  return `${dt.getFullYear()}-${p(dt.getMonth()+1)}-${p(dt.getDate())} ${p(dt.getHours())}:${p(dt.getMinutes())}`;
+}
+function renderLastSummary(){
+  const box=document.getElementById('lastSummary');
+  if(!box)return;
+  const d=loadLast();
+  if(!d){box.innerHTML='';return}
+  const reasons={
+    complete:'完成全部 12 组',
+    manual:'提前交卷',
+    streak:`第 ${d.finalGroup} 组连错 3 题结束`,
+    threshold:`第 ${d.finalGroup} 组未达标结束`
+  };
+  const when=formatDate(d.at);
+  box.innerHTML=`<section class="lastCard" aria-label="上次测试结果摘要">
+    <div class="lastHead">
+      <div class="lastTitle"><b>上次测试结果</b><span class="lastBadge">${reasons[d.reason]}</span>${when?`<span class="muted">${when}</span>`:''}</div>
+      <button class="lastClear" onclick="clearLast()">清除摘要</button>
+    </div>
+    <div class="lastBody">
+      <div class="lastScore"><strong>${d.vocab?d.vocab.toLocaleString():'不足 100'} 词</strong><span class="muted">估算识别词汇量</span></div>
+      <div>
+        <div class="lastMeta">
+          <span>已答 ${d.n} / ${total} 题（${d.seen} 词）</span>
+          <span>用时 ${clockText(d.elapsedMs)}</span>
+          <span>答对 ${d.right} · 选错 ${d.bad} · 不会 ${d.skip}${d.timeouts?`（含 ${d.timeouts} 超时）`:''}</span>
+          ${d.recheckTotal?`<span>复测保留 ${d.recheckRetained}/${d.recheckTotal}（${pct(d.recheckRetained,d.recheckTotal)}）</span>`:''}
+        </div>
+        <div class="lastDomains">${names.map((name,idx)=>{
+          const [r,tot]=d.domains[idx];
+          return `<div class="lastDom"><div><span>${name}</span><b>${tot?pct(r,tot):'未测'}</b></div><div class="track"><div style="width:${tot?r/tot*100:0}%"></div></div></div>`;
+        }).join('')}</div>
+      </div>
+    </div>
+  </section>`;
+}
 info.addEventListener('close',startClock);
-window.addEventListener('pagehide',resetSession);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&s&&!s.done)saveProgress()});
+window.addEventListener('pagehide',()=>{if(s&&!s.done){stopClock();saveProgress()}});
 function shuffle(list){
   const a=[...list];
   for(let i=a.length-1;i>0;i--){
@@ -239,28 +382,35 @@ function appendGroup(g){
 }
 function resetSession(){
   hideClock();
+  clearProgress();
   s=null;questions=[];last=0;
   home();
 }
 function clearSession(){
-  if(confirm('清空本次答题进度和成绩，回到初始页面？'))resetSession();
+  const msg=s&&!s.done?'放弃当前未完成的答题进度？（上次测试摘要不受影响）':'返回初始页面？（上次测试摘要仍会保留）';
+  if(confirm(msg))resetSession();
 }
 function home(){
   hideClock();
   active=false;
+  if(s&&!s.done)saveProgress();
   app.innerHTML=landing;
   const resume=document.getElementById('resume');
   if(s){
-    document.getElementById('start').innerHTML=(s.done?'查看报告':'继续测试 · '+s.a.length+'/'+total)+' <b>→</b>';
-    resume.innerHTML='<button onclick="fresh()">重新开始</button><button onclick="clearSession()">清空记录</button>';
+    document.getElementById('start').innerHTML=(s.done?'查看本次完整报告':'继续测试 · '+s.a.length+'/'+total)+' <b>→</b>';
+    resume.innerHTML=s.done
+      ?'<button onclick="fresh()">再测一次</button><button onclick="clearSession()">关闭本次报告</button>'
+      :'<button onclick="fresh()">重新开始</button><button onclick="clearSession()">放弃进度</button>';
   }
+  renderLastSummary();
   scrollTo(0,0);
 }
 function fresh(){
-  if(s&&!confirm('重新开始会清空本次答题记录，确定吗？'))return;
-  s={order:[],extra:shuffle(range(4)).slice(0,2),a:[],run:0,done:false,reason:'',elapsedMs:0,currentMs:0,timeouts:[]};
+  if(s&&!s.done&&!confirm('重新开始会放弃当前未完成的进度，上次测试摘要不受影响。确定吗？'))return;
+  s={order:[],extra:shuffle(range(4)).slice(0,2),a:[],run:0,done:false,reason:'',saved:false,elapsedMs:0,currentMs:0,timeouts:[]};
   questions=[];
   appendGroup(0);
+  saveProgress();
   last=0;ask();
 }
 function begin(){
@@ -320,6 +470,7 @@ function pick(i){
   else if(s.a.length===total)s.reason='complete';
   s.done=!!s.reason;
   if(!s.done && group.n===group.size)appendGroup(group.g+1);
+  if(!s.done)saveProgress();
   s.done?report():ask();
 }
 function finish(){
@@ -371,6 +522,17 @@ function report(){
   const right=groups.reduce((a,x)=>a+x.right,0);
   const bad=groups.reduce((a,x)=>a+x.bad,0),skip=n-right-bad;
   const {domains,reviews,retained,seen,v}=scoreWords(all);
+  if(!s.saved){
+    saveLastSummary({
+      at:Date.now(),vocab:v,n,seen,right,bad,skip,
+      timeouts:s.timeouts.length,elapsedMs:Math.round(s.elapsedMs),
+      reason:s.reason,finalGroup:final?final.g+1:1,
+      recheckRetained:retained,recheckTotal:reviews.length,
+      domains:domains.map(d=>[d.right,d.n])
+    });
+    clearProgress();
+    s.saved=true;
+  }
   const messages={
     complete:'已完成全部 12 组',
     manual:'已提前交卷',
@@ -416,5 +578,6 @@ function report(){
   </div></div>`;
   scrollTo(0,0);
 }
+loadProgress();
 home();
 </script></html>
