@@ -1,0 +1,420 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>WordStep · 英语词汇量测试</title><link rel="icon" type="image/x-icon" href="/favicon.ico">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f3;color:#19233a;font:16px/1.65 Arial,"Microsoft YaHei",sans-serif}header,main{width:min(1100px,90%);margin:auto}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:88px;border-bottom:1px solid #d8dcd7}button{font:inherit;color:inherit;border:none;background:none;cursor:pointer;padding:8px;border-radius:12px}button:hover{color:#315de9}button:focus-visible{outline:3px solid #f49d44}.brand{font:bold 24px Arial;letter-spacing:-1px;display:flex;align-items:center;gap:10px;padding:0}.logo{width:34px;height:34px;background:#3459ed;clip-path:polygon(0 100%,0 67%,33% 67%,33% 34%,66% 34%,66% 0,100% 0,100% 100%)}.hero{display:grid;grid-template-columns:55% 45%;align-items:center;padding:65px 0 52px}.tag,small{font:bold 13px/1.6 Arial,sans-serif;color:#375ce2;letter-spacing:1px}.tag:before{content:'';display:inline-block;width:9px;height:9px;background:#4265ed;border-radius:50%;margin-right:10px}h1{font-size:clamp(42px,5vw,72px);letter-spacing:-.055em;line-height:1.22;margin:20px 0}em{font-style:normal;color:#3459ed}p{color:#60697b;margin:14px 0 26px}.primary{background:#3459ed;color:white;padding:16px 28px;font-weight:bold;min-width:210px;display:inline-flex;justify-content:space-between;align-items:center;gap:28px}.primary:hover{background:#2447c8;color:white}.primary b{font:24px Arial}.art{width:100%;transform:rotate(2deg)}.features{border-top:1px solid #d8dcd7;display:grid;grid-template-columns:repeat(3,1fr);padding:32px 0;gap:30px}.features section{display:flex;gap:16px}.icon{flex:none;width:44px;height:44px;display:grid;place-items:center;background:#e2e9ff;border-radius:13px;color:#3459ed;font:bold 22px Arial}.features p{margin:5px 0;font-size:14px}.panel{max-width:730px;margin:42px auto}.card,dialog{background:white;border:1px solid #dfe2e7;border-radius:22px;padding:32px;box-shadow:0 8px 24px #24325506}dialog{width:min(540px,92%);color:inherit}dialog::backdrop{background:#111c3866}.track{height:8px;border-radius:12px;background:#e2e6ed;margin:12px 0 24px;overflow:hidden}.track div{background:#3459ed;height:100%}.center{text-align:center}.word{font:bold clamp(30px,6vw,60px) Georgia;margin:22px 0 36px;overflow-wrap:anywhere}.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}.opt{text-align:left;border:1px solid #d8deea;padding:16px;font-size:18px}.opt:hover{background:#f1f5ff;border-color:#3459ed}.opt span{display:inline-block;text-align:center;width:30px;background:#edf0f6;margin-right:14px;border-radius:6px;font-size:15px}.muted,summary{color:#657087;font-size:14px}summary{cursor:pointer;margin:20px 0}.review{border-bottom:1px solid #eee;padding:9px 0;flex-wrap:wrap}.review b{overflow-wrap:anywhere}h2{margin:0}nav{margin:20px 0}button:disabled{opacity:.4;cursor:default}
+@media(max-width:760px){header{height:68px}.hero{grid-template-columns:1fr;padding:38px 0 15px}.art{width:80%;max-width:320px;margin:auto}.features,.opts{grid-template-columns:1fr}.features{gap:20px}.card{padding:20px 14px}.panel{margin:24px auto}.opt{padding:12px}.brand{font-size:21px}.word{margin:22px 0}.row{gap:6px}.hero p{font-size:15px}}
+dialog{padding:26px;max-height:86dvh}
+dialog p{margin:12px 0;color:#445067;font-size:15px}
+dialog h3{font-size:16px;margin:18px 0 4px}
+.panel .track{margin:8px 0 20px}
+.quizTop{display:flex;align-items:center;gap:14px}
+.quizTop button{margin-left:auto}
+.quizTop b{color:#3156da}
+.quizTop span{font-size:14px;color:#5b6579}
+.tip{border-radius:10px;background:#edf1ff;color:#304caa;font-size:14px;margin:14px 0;padding:10px 14px}
+.warn{background:#fff0de;color:#8c4118}
+.opt{display:flex;align-items:center;min-height:68px;line-height:1.45}
+.opt span{flex:none;line-height:30px}
+.opt:focus-visible{background:#f0f4ff}
+@media (hover:none){.opt:hover{background:white;color:inherit;border-color:#d8deea}}
+.skip{margin-top:20px;color:#586072}
+.keynote{font-size:13px;color:#6b7383}
+.stop{background:#eef2ff;color:#304b9f;padding:12px 16px;border-radius:12px;margin:0 auto 20px;font-size:15px}
+.result h1{font-size:clamp(38px,7vw,68px);margin:10px 0 0}
+.result h2{font-size:21px}
+.result p{margin:10px 0 22px}
+.result .row{gap:8px}
+.groupstats{margin:22px 0}
+.groupstats summary,.mistakes summary{font-size:16px;font-weight:bold;color:#293b68}
+table{font-size:14px;width:100%;border-collapse:collapse;text-align:right}
+td,th{padding:8px 5px;border-bottom:1px solid #edf0f3;font-variant-numeric:tabular-nums}
+td:first-child,th:first-child{text-align:left}
+.fail{color:#9b431b;background:#fff5ec}
+.legacy{max-width:410px;margin:10px 0 0}
+.legacy summary{margin:8px 0}
+.legacy p{font-size:14px;margin:6px 0}
+@media(max-width:760px){
+ .quizTop{gap:10px;font-size:15px}
+ .quizTop span,.tip,nav.muted{font-size:13px}
+ .opt{min-height:54px;font-size:16px}
+ .opts{gap:10px}
+ .keynote{display:none}
+ .skip{margin-top:12px}
+ .result .primary{min-width:auto;padding:12px 18px}
+ .result .row{font-size:14px}
+ .result .review{align-items:baseline}
+ .review b{flex-basis:100%}
+ .word{font-size:clamp(24px,7.8vw,44px)}
+ .quiz nav{margin:12px 0}
+ .quiz{margin:12px auto}
+ .quiz .track{margin-bottom:14px}
+ .features{padding:20px 0}
+ dialog{padding:18px}
+}
+@media(max-width:380px){.quizTop{gap:6px;font-size:14px}.quizTop span{font-size:12px}.quizTop button{padding:6px}.quiz nav{font-size:12px}.result td,.result th{padding:7px 3px;font-size:13px}}
+.recheck{background:#f0f4ff;border-radius:14px;padding:16px 18px;margin-bottom:25px}
+.recheck h2{margin-bottom:8px}
+.recheck strong{color:#3459ed;font-size:18px}
+.recheck p,.recheck summary{margin:6px 0 0}
+.recheck summary{color:#3156da}
+.recheck .review{border-color:#d8e1f6;font-size:14px}
+.kept{color:#21684b}
+.missed{color:#964011}
+@media(max-width:420px){.recheck{padding:14px}.recheck strong{font-size:15px}}
+.testing header{position:sticky;top:0;z-index:2;background:#f8f8f3}
+.testing .guideBtn{margin-left:auto;margin-right:24px}
+#timers:not([hidden]){display:flex;gap:20px;align-items:center;font-variant-numeric:tabular-nums;color:#5b6579;font-size:14px}
+.elapsed{display:flex;gap:9px;align-items:center}
+.elapsed b{font-size:20px;color:#19233a;line-height:1.2}
+#countdown{--tone:#3156da;--bg:#e6ebff;display:flex;align-items:center;justify-content:center;position:relative;gap:4px;border-radius:12px;background:var(--bg);color:var(--tone);padding:8px 14px 10px;overflow:hidden;line-height:1.25}
+#countdown strong{font-size:22px;min-width:2ch;text-align:center}
+#countdown::after{content:"";height:3px;background:var(--tone);position:absolute;bottom:0;left:0;right:0;transform-origin:left;transform:scaleX(var(--left))}
+#countdown.urgent{--tone:#bb3a16;--bg:#ffe8d9}
+@media(max-width:680px){
+ .testing .guideBtn span{display:none}
+ .testing .guideBtn{margin-right:6px;padding:5px;font-size:18px}
+ #timers:not([hidden]){gap:12px;font-size:12px}
+ .elapsed{gap:0;flex-direction:column;line-height:1.3}
+ .elapsed b{font-size:16px}
+ #countdown{gap:2px;padding:8px 8px 10px}
+ #countdown strong{font-size:18px}
+ .testing .brand{font-size:17px;gap:5px}
+ .testing .logo{width:24px;height:24px}
+}
+@media(max-width:410px){
+ .testing .brand{font-size:0;gap:0}
+ .testing .logo{width:30px;height:30px}
+ .testing .guideBtn{margin-left:10px;margin-right:auto}
+}
+.backLink{margin-left:auto;color:#60697b;text-decoration:none;font-size:14px;padding:8px;border-radius:12px;white-space:nowrap}
+.backLink:hover{color:#315de9}
+.backLink:focus-visible{outline:3px solid #f49d44}
+.testing .backLink{display:none}
+@media(max-width:480px){.backLink{font-size:13px;padding:6px 4px}body:not(.testing) .guideBtn{font-size:14px;padding:6px 4px}body:not(.testing) header{gap:6px}}
+</style>
+<header><button class="brand" onclick="home()"><i class="logo"></i>WordStep</button><a class="backLink" href="../">← 学习可视化</a><button class="guideBtn" aria-label="测试说明" onclick="guideOpen()"><span>测试说明　</span>ⓘ</button>
+<div id="timers" hidden role="timer" aria-label="答题计时">
+  <div class="elapsed">总用时 <b id="elapsed">00:00</b></div>
+  <div id="countdown"><span>本题剩余</span><strong id="seconds">10</strong><span>秒</span></div>
+</div></header>
+<main id="app"><div class="hero"><section><div class="tag">英语词汇量自测</div><h1>你的英语词汇量<br>有<em>多少？</em></h1><p>每题限时 10 秒，从四个中文释义中选出答案。<br>超时按“不会”计，自动进入下一题。</p><button class="primary" id="start" onclick="begin()">开始测试 <b>→</b></button><div id="resume"></div><div class="muted" style="margin-top:12px">可离线使用 · 刷新或关闭后清空记录</div></section>
+<svg class="art" viewBox="0 0 480 440" aria-hidden="true"><defs><pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#ccd1dc"/></pattern></defs><rect width="480" height="440" fill="url(#dots)"/>
+<g stroke="#19233a" stroke-width="2.8" stroke-linejoin="round"><rect x="124" y="69" width="265" height="330" rx="21" fill="#3459ed" transform="rotate(15 256 234)"/><rect x="80" y="63" width="265" height="330" rx="21" fill="#d5f693" transform="rotate(-13 212 228)"/>
+<g transform="rotate(6 240 210)"><rect x="110" y="42" width="265" height="330" rx="20" fill="#19233a"/><rect x="105" y="36" width="265" height="330" rx="20" fill="#fffef9"/><path d="M105 89H370M105 274H370"/><path fill="#ff805c" stroke-width="4" d="M237 152C159 114 156 208 199 245Q213 257 236 249Q262 259 278 241C324 180 298 124 237 152Z"/><path d="M237 158Q242 133 222 112" fill="none" stroke-width="6" stroke-linecap="round"/><path fill="#a6da66" d="M239 139Q245 104 286 107Q280 138 239 139Z"/><path d="M201 164Q190 171 191 187" stroke="white" stroke-linecap="round" stroke-width="7" fill="none"/><g fill="#19233a" stroke="none"><text x="126" y="69" font-family="monospace" font-size="16">001 / 300</text><text x="238" y="333" text-anchor="middle" font-family="Georgia" font-size="49" font-weight="bold">apple</text><circle cx="341" cy="63" r="7"/></g></g>
+<path fill="#ffdc65" d="M67 35Q69 76 103 81Q71 85 65 126Q60 87 26 81Q62 75 67 35Z"/><path fill="#ffdc65" d="M415 272L425 298L451 306L425 315L415 342L406 315L379 306L406 298Z"/><path d="M393 71l22-30M402 89l36-12" stroke-width="5" stroke-linecap="round"/></g></svg></div>
+<div class="features"><section><i class="icon">◷</i><div><b>最多 300 题</b><p>260 个单词，另有 40 道交叉复测题</p></div></section><section><i class="icon" style="background:#e3f3cb;color:#416b38">↗</i><div><b>何时结束？</b><p>连续 3 题未答对，或整组答对率不超过 60%，测试结束</p></div></section><section><i class="icon" style="background:#ffe7d7;color:#ad5229">▥</i><div><b>四个领域</b><p>对比日常、学术、社会与自然词汇</p></div></section></div></main>
+<dialog id="info" aria-labelledby="guide">
+  <div class="row"><h2 id="guide">测试说明</h2><button onclick="info.close()">关闭 ×</button></div>
+  <p>每个单词有四个同类选项，选出最合适的中文释义。只知道大致领域时，建议选“不会”。按 A–D 选择，空格键选“不会”。</p>
+  <h3>每题 10 秒</h3>
+  <p>右上角显示总用时和本题剩余时间。倒计时结束时若未选择，自动按“不会”提交。暂停、查看说明或确认交卷时计时停止，继续后沿用剩余时间。</p>
+  <h3>交叉复测</h3>
+  <p>第 2 组从第 1 组抽词，此后从前两组抽词。只有首次答对、尚未复测的词才会入选，每个词最多复测一次。两次作答之间至少隔 10 题。复测题混在新题中，答题时不作标记。</p>
+  <p>每次新测试都会打乱组内题序和选项。暂停后继续，题目和选项保持不变。进度和成绩仅在本页临时保留，刷新或关闭即清空。</p>
+  <h3>答到什么时候？</h3>
+  <p>连续 3 题未答对就立即结束，跨组也连续计数。选错和选“不会”都算未答对，答对一题就清零。</p>
+  <p>组末答对率不超过 60% 就停止。新题和复测题都计入本组答对率及连续错误次数。</p>
+  <table><thead><tr><th>组别</th><th>新题 + 复测</th><th>至少答对</th></tr></thead><tbody>
+  <tr><td>第 1 组</td><td>20 + 0</td><td>13 题</td></tr>
+  <tr><td>第 2–7 组</td><td>20 + 3</td><td>14 题</td></tr>
+  <tr><td>第 8–10 组</td><td>20 + 4</td><td>15 题</td></tr>
+  <tr><td>第 11–12 组</td><td>30 + 5</td><td>22 题</td></tr></tbody></table>
+  <p>最后两组各从 40 个词中随机抽 30 个。全程最多 300 题，含 260 个不同的单词和 40 道复测题，四个领域各 65 个新词。</p>
+  <h3>怎样估算词汇量？</h3>
+  <p>每个词只在首次出现的组计分。复测答对保留原分，复测选错或选“不会”则取消这个词的原分，不额外扣分。未被复测的词保留首次结果。</p>
+  <p>每组用保留的答对词数减去首次选错词数的三分之一，除以该组计划新词数，再乘以 1,000。“不会”和未测词计零。各组相加后最低取零，四舍五入到百位。估算不会改变已通过的组别。</p>
+  <p>分组未经人群校准。结果仅粗估书面词义识别量，提前结束可能低估，重复测试可能受记忆影响。</p>
+</dialog>
+<script>
+const levels=[[[["door","门","窗","墙","屋顶"],["bed","床","柜子","桌子","椅子"],["apple","苹果","梨子","桃子","橙子"],["milk","牛奶","豆浆","果汁","红茶"],["shoe","鞋","袜","帽","手套"]],[["school","学校","医院","银行","车站"],["number","数字","字母","单词","句子"],["book","书本","铅笔","书包","直尺"],["question","问题","答案","解释","建议"],["answer","答案","提问","请求","通知"]],[["work","工作","假期","薪水","奖金"],["family","家庭","社区","团队","伙伴"],["money","金钱","商品","生意","价格"],["city","城市","村庄","国家","省份"],["friend","朋友","邻居","亲戚","陌生人"]],[["water","水","风","土","岩石"],["dog","狗","猫","兔子","老鼠"],["sun","太阳","月亮","星星","地球"],["fish","鱼","虾","螃蟹","海豚"],["tree","树","草","花","藤"]]],[[["bag","袋子","纸箱","罐子","瓶子"],["chair","椅子","桌子","床头柜","书架"],["shirt","衬衫","裙子","裤子","背心"],["plate","盘子","杯子","叉子","勺子"],["bread","面包","饼干","蛋糕","面条"]],[["class","班级","年级","学期","校区"],["idea","想法","事实","经历","习惯"],["test","测验","课本","讲义","课程表"],["page","书页","封面","章节","目录"],["teacher","教师","学生","家长","同桌"]],[["team","团队","队长","对手","观众"],["job","职位","工资","简历","雇主"],["market","市场","工厂","仓库","办公室"],["street","街道","桥梁","广场","隧道"],["price","价格","数量","重量","品牌"]],[["horse","马","牛","羊","驴"],["rain","雨","雪","雾","风"],["snow","雪","霜","冰雹","露水"],["bird","鸟","蛇","蝴蝶","松鼠"],["flower","花朵","叶子","果实","树枝"]]],[[["kitchen","厨房","浴室","客厅","卧室"],["bottle","瓶子","盒子","篮子","袋子"],["pocket","口袋","衣领","袖口","纽扣"],["knife","刀","叉","勺","筷子"],["soap","肥皂","牙膏","洗发水","护手霜"]],[["reason","原因","结果","过程","条件"],["example","例子","定义","原则","结论"],["result","结果","起因","步骤","目的"],["subject","学科","学分","教材","学期"],["method","方法","目标","障碍","效果"]],[["business","商业","农业","教育","交通"],["law","法律","法院","律师","法官"],["news","新闻","广告","预告","小说"],["office","办公室","生产车间","休息室","员工食堂"],["meeting","会议","讲稿","议程","通知"]],[["river","河流","湖泊","海洋","池塘"],["stone","石头","泥土","沙子","黏土"],["forest","森林","草原","沙漠","沼泽"],["moon","月亮","太阳","地球","火星"],["cloud","云","雾","雨","雪"]]],[[["mirror","镜子","梳子","发夹","剃须刀"],["brush","刷子","抹布","海绵","拖把"],["blanket","毯子","床单","枕套","床垫"],["pillow","枕头","被子","床单","床垫"],["towel","毛巾","浴帘","浴袍","拖鞋"]],[["research","研究","授课","考核","答辩"],["data","数据","算法","公式","定理"],["evidence","证据","猜想","争议","结论"],["model","模型","定律","假说","定义"],["theory","理论","实验","现象","数据"]],[["company","公司","行业","客户","市场"],["service","服务","商品","收费","订单"],["policy","政策","选举","议会","政党"],["trade","贸易","储蓄","借贷","征税"],["election","选举","任命","宣誓","辞职"]],[["island","岛屿","半岛","海湾","海峡"],["ocean","海洋","湖泊","海岸","陆地"],["root","根","茎","叶","花"],["seed","种子","花瓣","叶片","根须"],["leaf","叶片","枝条","花苞","果实"]]],[[["wallet","钱包","背包","挎包","书包"],["shelf","搁板","抽屉","柜门","挂钩"],["curtain","窗帘","窗框","窗台","窗把手"],["drawer","抽屉","柜门","桌腿","搁板"],["kettle","烧水壶","保温瓶","滤水器","咖啡机"]],[["process","过程","结论","起点","前提"],["source","来源","摘要","标题","注解"],["concept","概念","例证","事实","步骤"],["factor","因素","结局","阶段","趋势"],["sample","样本","总体","均值","频率"]],[["income","收入","支出","积蓄","欠款"],["contract","合同","报价单","收据","申请表"],["budget","预算","决算","账单","余额"],["crowd","人群","队列","社团","委员会"],["debt","债务","资产","股本","利润"]],[["coast","海岸","海峡","海沟","海岛"],["valley","山谷","山顶","山脊","山坡"],["storm","暴风雨","毛毛雨","晴天","微风"],["soil","土壤","岩石","矿物","沙砾"],["insect","昆虫","鸟类","鱼类","爬行动物"]]],[[["carpet","地毯","桌布","墙纸","靠垫"],["bucket","水桶","水盆","水壶","水箱"],["ladder","梯子","脚手架","绳索","手推车"],["stove","炉灶","烤箱","抽油烟机","电饭煲"],["apron","围裙","袖套","围巾","披肩"]],[["analysis","分析","预测","测量","记录"],["structure","结构","功能","性质","规模"],["context","上下文","中心句","关键词","段落标题"],["principle","原则","例外","先例","细节"],["variable","变量","常量","系数","指数"]],[["tax","税款","罚款","押金","佣金"],["loan","贷款","存款","利息","保费"],["rent","租金","定金","维修费","水电费"],["protest","抗议","庆典","竞选","公投"],["wage","工资","租金","股息","利息"]],[["branch","树枝","树根","树皮","树叶"],["desert","沙漠","草原","冰原","盆地"],["cliff","悬崖","山脊","丘陵","峡谷"],["pond","池塘","溪流","瀑布","泉眼"],["feather","羽毛","鸟喙","鸟爪","鸟翼"]]],[[["sponge","海绵","抹布","钢丝球","百洁刷"],["broom","扫帚","拖把","簸箕","鸡毛掸"],["zipper","拉链","纽扣","搭扣","松紧带"],["skillet","平底煎锅","双层蒸锅","深底汤锅","高压锅"],["faucet","水龙头","排水口","花洒头","洗手池"]],[["conclusion","结论","前提","假设","论据"],["estimate","估计值","实测值","临界值","极限值"],["proportion","比例","总量","差额","排名"],["assumption","假定","论证","反例","结论"],["criterion","判定标准","评估结果","测量误差","检测流程"]],[["pension","养老金","加班费","绩效奖金","差旅津贴"],["permit","许可证","申请表","身份证","推荐信"],["ballot","选票","票箱","选区","选民"],["refund","退款","押金","预付款","手续费"],["receipt","收据","报价单","订单","保修单"]],[["nest","鸟巢","鸟蛋","鸟喙","鸟羽"],["tide","潮汐","海浪","洋流","海啸"],["drought","干旱","洪涝","霜冻","冰雹"],["bark","树皮","树根","树枝","树汁"],["glacier","冰川","冰山","冰雹","冻土"]]],[[["cupboard","橱柜","餐桌","料理台","水槽"],["hanger","衣架","衣夹","衣袋","衣柜"],["whisk","打蛋器","削皮器","擦丝器","压蒜器"],["plunger","皮搋子","马桶刷","排水塞","地漏盖"],["grater","擦丝器","打蛋器","滤茶器","榨汁器"]],[["framework","框架","细节","注释","案例"],["bias","偏差","精度","样本量","置信度"],["hypothesis","假说","观测结果","证明过程","公理"],["correlation","相关性","独立性","随机性","一致性"],["inference","推论","前提","反例","公设"]],[["mortgage","抵押贷款","无担保贷款","信用额度","定期存款"],["treaty","条约","声明","照会","抗议书"],["verdict","裁决","证词","起诉书","传票"],["subsidy","补贴","关税","罚金","贷款"],["tariff","关税","契税","地税","印花税"]],[["swamp","沼泽","旱地","草原","沙丘"],["reef","礁石","沙洲","海沟","海湾"],["thorn","尖刺","卷须","嫩芽","气根"],["pollen","花粉","花蜜","花瓣","花萼"],["pebble","鹅卵石","巨石","细沙粒","淤泥"]]],[[["bleach","漂白剂","柔顺剂","除垢剂","防静电剂"],["quilt","绗缝被","枕头套","床单","床笠"],["saucer","杯碟","奶盅","糖罐","茶壶"],["ladle","长柄汤勺","长柄饭铲","滤油漏勺","烧烤夹"],["doormat","门口地垫","门框密封条","门底挡风条","门上挂钩"]],[["synthesis","综合","分解","对照","筛选"],["analogy","类比","演绎","反证","枚举"],["validity","有效性","可重复性","精确度","灵敏度"],["paradigm","范式","命题","定理","特例"],["constraint","限制条件","目标函数","最优解","初始猜测"]],[["charity","慈善事业","商业投资","公共征税","社会保险"],["lawsuit","诉讼","仲裁","调解","公证"],["merger","企业合并","股份回购","资产剥离","破产清算"],["sanction","制裁","调停","谈判","结盟"],["invoice","发票","订单","提货单","汇款凭证"]],[["moss","苔藓","地衣","蕨类","海藻"],["coral","珊瑚","海绵","海葵","海星"],["lagoon","潟湖","海峡","海沟","河口"],["fern","蕨类","苔藓","针叶树","兰科植物"],["acorn","橡子","松果","榛子","栗子"]]],[[["coaster","杯垫","杯套","杯托架","杯盖"],["pantry","食品储藏室","衣物洗涤间","家用餐厅","工具储藏间"],["lint","衣物绒屑","布料褶皱","衣服缝线","布面污渍"],["spatula","锅铲","擀面杖","汤勺","砧板"],["tweezers","镊子","剪刀","睫毛夹","修眉刀"]],[["premise","前提","结论","推导","反驳"],["theorem","定理","反例","猜想","公理"],["rationale","理论依据","研究对象","操作步骤","预期结果"],["discrepancy","差异","趋势","关联","一致性"],["causality","因果关系","并列关系","包含关系","等价关系"]],[["petition","请愿书","授权书","任命书","判决书"],["bail","保释金","诉讼费","赔偿金","罚金"],["levy","征收款","退税款","救济款","赔偿款"],["dividend","股息","本金","佣金","票面利息"],["embargo","禁运","配额","关税","出口退税"]],[["canopy","林冠","林缘","林间空地","林地表土"],["avalanche","雪崩","山洪","泥石流","地面塌陷"],["sediment","沉积物","溶解物","悬浮物","漂浮物"],["estuary","河口","河源","河床","河岸"],["shrub","灌木","乔木","草本植物","藤本植物"]]],[[["bolster","长圆枕","床尾毯","床头板","床笠"],["duvet","羽绒被","床褥套","枕芯","床围"],["chisel","凿子","锉刀","刨子","手锯"],["upholstery","家具软包","木质贴面","金属包边","家具抛光蜡"],["corkscrew","螺旋开瓶器","红酒醒酒器","酒瓶密封塞","酒液过滤器"],["thimble","顶针","线轴","针插","拆线器"],["colander","滤水篮","蒸笼","洗菜盆","沙拉碗"],["shoelace","鞋带","鞋舌","鞋垫","鞋帮"],["pegboard","洞洞挂板","软木板","磁性白板","折叠隔板"],["tureen","带盖汤盆","长形鱼盘","双耳炖锅","带嘴奶壶"]],[["variance","方差","标准差","协方差","极差"],["conjecture","猜想","定理","公理","证明"],["fallacy","逻辑谬误","逻辑前提","演绎结论","反证方法"],["taxonomy","分类体系","命名规则","演化过程","鉴定工具"],["axiom","公理","定理","猜想","推论"],["outlier","离群值","中位数","众数","四分位数"],["recursion","递归","遍历","排序","枚举"],["homogeneity","同质性","独立性","互斥性","对称性"],["postulate","公设","推论","反例","引理"],["extrapolation","外推","内插","拟合","归一化"]],[["franchise","特许经营权","专利权","优先购买权","土地租赁权"],["referendum","公民投票","议会辩论","内阁任命","民意抽样调查"],["indictment","刑事起诉书","无罪判决书","民事调解书","出庭通知书"],["injunction","法院禁令","出庭传票","逮捕令","搜查令"],["affidavit","宣誓书","搜查令","起诉书","授权状"],["annuity","年金","股息","本金","期权"],["lien","留置权","继承权","表决权","署名权"],["ratification","正式批准","草案起草","条款修订","协议废止"],["quorum","法定出席人数","当选所需票数","实际弃权人数","议会席位总数"],["arrears","逾期欠款","预付账款","未到期本金","冻结存款"]],[["mantle","地幔","内核","地壳","外核"],["tributary","支流","干流","河口","分水岭"],["burrow","兽穴","鸟巢","蜂巢","蛛网"],["talon","猛禽利爪","猛禽钩喙","猛禽尾羽","猛禽翼尖"],["plumage","鸟类的羽毛","鸟类的喙","鸟类的脚爪","鸟类的翅膀"],["fjord","峡湾","海峡","潟湖","地峡"],["lichen","地衣","苔藓","蕨类","蓝藻"],["meander","河曲","河口","河源","河床"],["stamen","雄蕊","雌蕊","花萼","花瓣"],["pistil","雌蕊","雄蕊","花托","花冠"]]],[[["ottoman","软脚凳","摇椅","躺椅","餐边柜"],["valance","短帷幔","遮光衬布","百叶帘","窗帘绑带"],["awl","锥子","顶针","裁皮刀","皮革压花轮"],["caulk","填缝剂","除锈剂","脱漆剂","防水底漆"],["squeegee","刮水器","玻璃喷壶","伸缩掸子","缝隙刷"],["escutcheon","锁孔饰盖","门锁锁芯","弹簧锁舌","门框合页"],["trivet","隔热锅垫","防烫手套","防溅锅盖","蒸笼垫纸"],["mandoline","切片器","研磨钵","压面机","去核器"],["cruet","调味瓶","量杯","滤油壶","黄油碟"],["ramekin","小烤盅","蛋糕模","吐司盒","浅派盘"]],[["epistemology","认识论","本体论","目的论","价值论"],["corollary","直接推论","原始假设","基本公理","辅助引理"],["heuristic","启发式方法","穷举法","反证法","公理化方法"],["hermeneutics","诠释学","符号学","现象学","语用学"],["isomorphism","同构","同余","正交","对偶"],["eigenvalue","特征值","奇异值","行列式","矩阵秩"],["tautology","同义反复","循环论证","偷换概念","自相矛盾"],["syllogism","三段论","反证法","二分法","类比法"],["kurtosis","峰度","偏度","方差","极差"],["abscissa","横坐标","纵坐标","原点","斜率"]],[["subpoena","传票","诉状","搜查令","判决书"],["perjury","伪证罪","受贿罪","诽谤罪","侵占罪"],["severance","遣散费","退休金","加班费","入职奖金"],["tort","侵权行为","合同订立","债权转让","遗产分割"],["escrow","第三方托管","无担保借贷","提前清偿","资产核销"],["filibuster","以长篇发言阻挠表决","以动议提前终止辩论","以无记名方式投票","以联署方式提交议案"],["gerrymandering","操纵选区划分","伪造选举票据","收买投票选民","篡改选民名单"],["debenture","公司债券","普通股","基金份额","认股权证"],["codicil","遗嘱附录","遗产清单","死亡证明","继承权公证书"],["usufruct","用益权","留置权","抵押权","优先购买权"]],[["aquifer","含水层","隔水层","冻土层","腐殖层"],["isthmus","地峡","海峡","半岛","岬角"],["moraine","冰碛物","风积物","河流冲积物","火山喷出物"],["carapace","背甲","腹甲","尾节","触角"],["chrysalis","蝶蛹","蝶卵","蝶类幼虫","蝶类成虫"],["rhizome","根茎","块根","鳞茎","匍匐茎"],["scree","碎石坡","冲积扇","冰碛垄","黄土塬"],["cambium","形成层","木质部","韧皮部","表皮层"],["stalactite","钟乳石","石笋","石柱","石灰华阶地"],["cotyledon","子叶","真叶","萼片","苞片"]]]];
+const names=['日常用品','学术研究','社会经济','自然环境'];
+const newCounts=levels.map((_,g)=>g<10?20:30);
+const repeats=levels.map((_,g)=>g===0?0:g<7?3:g<10?4:5);
+const sizes=newCounts.map((count,g)=>count+repeats[g]);
+const uniqueTotal=newCounts.reduce((sum,count)=>sum+count,0);
+const total=sizes.reduce((a,b)=>a+b,0);
+const minRight=size=>Math.floor(size*3/5)+1;
+// Retire only this local file's four legacy progress entries.
+if(location.protocol==='file:'){
+  try{for(let v=1;v<=4;v++)localStorage.removeItem('wordstep-v'+v)}catch{}
+}
+const app=document.getElementById('app'), info=document.getElementById('info');
+const landing=app.innerHTML;
+let s=null,active=false,last=0;
+const limit=10000;
+const timerPanel=document.getElementById('timers');
+const elapsed=document.getElementById('elapsed'),seconds=document.getElementById('seconds');
+const countdown=document.getElementById('countdown');
+let ticking=null,started=0;
+function clockText(ms){
+  const sec=Math.floor(ms/1000);
+  return [Math.floor(sec/60),sec%60].map(v=>String(v).padStart(2,'0')).join(':');
+}
+function drawTime(delta){
+  const left=Math.max(0,limit-s.currentMs-delta);
+  const sec=Math.ceil(left/1000),label=clockText(s.elapsedMs+delta);
+  if(elapsed.textContent!==label)elapsed.textContent=label;
+  if(seconds.textContent!==String(sec))seconds.textContent=sec;
+  countdown.classList.toggle('urgent',left<=3000);
+  countdown.style.setProperty('--left',left/limit);
+}
+function startClock(){
+  if(!active||ticking!==null||info.open)return;
+  timerPanel.hidden=false;
+  document.body.classList.add('testing');
+  started=performance.now();
+  drawTime(0);
+  const index=s.a.length;
+  ticking=setInterval(()=>{
+    if(!active||ticking===null||s.a.length!==index)return;
+    const delta=performance.now()-started;
+    if(s.currentMs+delta>=limit)pick(-1);
+    else drawTime(delta);
+  },50);
+}
+function stopClock(){
+  if(ticking===null)return;
+  clearInterval(ticking);ticking=null;
+  const delta=Math.min(limit-s.currentMs,performance.now()-started);
+  s.currentMs+=delta;
+  s.elapsedMs+=delta;
+  drawTime(0);
+}
+function hideClock(){
+  stopClock();
+  timerPanel.hidden=true;
+  document.body.classList.remove('testing');
+}
+function guideOpen(){
+  if(active)stopClock();
+  info.showModal();
+}
+info.addEventListener('close',startClock);
+window.addEventListener('pagehide',resetSession);
+function shuffle(list){
+  const a=[...list];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+let questions=[];
+const range=n=>Array.from({length:n},(_,i)=>i);
+function unpack([g,source,d,j,first,perm]){
+  const [w,...options]=levels[source][d][j];
+  return {g,source,d,j,first,w,m:options[0],o:perm.map(k=>options[k])};
+}
+function appendGroup(g){
+  // Split the last 60 new words evenly across domains, with complementary 8/7 quotas.
+  const freshWords=[];
+  levels[g].forEach((block,d)=>{
+    const take=g<10?5:(s.extra.includes(d)===(g===10)?8:7);
+    for(const j of shuffle(range(block.length)).slice(0,take))freshWords.push([g,d,j,-1]);
+  });
+  const queue=shuffle(freshWords);
+  const used=new Set(questions.map(t=>t.first).filter(i=>i>=0));
+  const eligible=shuffle(range(s.a.length).filter(i=>{
+    const t=questions[i];
+    return t.first===-1 && t.g>=g-2 && t.g<g && isRight(i) && !used.has(i);
+  }));
+  // Random positions with at least one new question between two reviews.
+  const slots=shuffle(range(sizes[g]-repeats[g]+1)).slice(0,repeats[g])
+    .sort((a,b)=>a-b).map((k,i)=>k+i);
+  for(const slot of slots){
+    const index=eligible.findIndex(i=>s.a.length+slot-i-1>=10);
+    if(index<0)throw Error('缺少符合间隔条件的复测词');
+    const [first]=eligible.splice(index,1);
+    const t=questions[first];
+    queue.splice(slot,0,[t.g,t.d,t.j,first]);
+  }
+  for(const [source,d,j,first] of queue){
+    let perm=shuffle(range(4));
+    if(first>=0 && perm.every((v,i)=>v===s.order[first][5][i])){
+      perm.push(perm.shift());
+    }
+    const entry=[g,source,d,j,first,perm];
+    s.order.push(entry);
+    questions.push(unpack(entry));
+  }
+}
+function resetSession(){
+  hideClock();
+  s=null;questions=[];last=0;
+  home();
+}
+function clearSession(){
+  if(confirm('清空本次答题进度和成绩，回到初始页面？'))resetSession();
+}
+function home(){
+  hideClock();
+  active=false;
+  app.innerHTML=landing;
+  const resume=document.getElementById('resume');
+  if(s){
+    document.getElementById('start').innerHTML=(s.done?'查看报告':'继续测试 · '+s.a.length+'/'+total)+' <b>→</b>';
+    resume.innerHTML='<button onclick="fresh()">重新开始</button><button onclick="clearSession()">清空记录</button>';
+  }
+  scrollTo(0,0);
+}
+function fresh(){
+  if(s&&!confirm('重新开始会清空本次答题记录，确定吗？'))return;
+  s={order:[],extra:shuffle(range(4)).slice(0,2),a:[],run:0,done:false,reason:'',elapsedMs:0,currentMs:0,timeouts:[]};
+  questions=[];
+  appendGroup(0);
+  last=0;ask();
+}
+function begin(){
+  if(!s)fresh();
+  else if(s.done)report();
+  else ask();
+}
+function isRight(i){
+  const t=questions[i];
+  return t.o[s.a[i]]===t.m;
+}
+function stats(){
+  let groups=sizes.map((size,g)=>({g,size,n:0,right:0,bad:0,skip:0}));
+  s.a.forEach((a,i)=>{
+    const x=groups[questions[i].g];
+    x.n++;
+    if(isRight(i))x.right++;
+    else if(a<0)x.skip++;
+    else x.bad++;
+  });
+  return groups;
+}
+function ask(){
+  active=true;
+  const n=s.a.length,t=questions[n],g=t.g,groups=stats(),current=groups[g];
+  const prev=g>0&&current.n===0?groups[g-1]:null;
+  const warning=s.run===2?'再有 1 题未答对，测试就会结束':'连续 3 题未答对即结束';
+  const notice=s.timeouts.includes(n-1)?'上题超时，已计为“不会”。':prev?`上组答对 ${prev.right}/${prev.size} 题。`:'';
+  app.innerHTML=`<div class="panel quiz">
+    <div class="quizTop"><b>第 ${g+1} / ${sizes.length} 组</b><span>本组第 ${current.n+1} / ${current.size} 题</span><button onclick="home()">Ⅱ 暂停</button></div>
+    <div class="track"><div style="width:${current.n/current.size*100}%"></div></div>
+    <div class="card center">
+      <small>请选择最合适的中文释义</small>
+      <div class="word" lang="en">${t.w}</div>
+      <div class="opts">${t.o.map((m,i)=>`<button class="opt" onclick="pick(${i})"><span>${'ABCD'[i]}</span>${m}</button>`).join('')}</div>
+      <button class="skip" onclick="pick(-1)">不会 <span class="keynote">（空格键）</span> →</button>
+    </div>
+    <div class="tip ${s.run===2?'warn':''}">${notice}本组至少答对 ${minRight(current.size)} 题达标。<br>${warning}，选“不会”也计入。</div>
+    <nav class="muted"><span>已答 ${n} / ${total} 题</span><span>连续未答对 ${s.run} / 3</span><button onclick="finish()" ${n?'':'disabled'}>提前交卷</button></nav>
+  </div>`;
+  scrollTo(0,0);
+  startClock();
+}
+function pick(i){
+  if(!active||ticking===null||Date.now()-last<250)return;
+  stopClock();
+  last=Date.now();
+  const n=s.a.length;
+  if(s.currentMs>=limit){i=-1;s.timeouts.push(n)}
+  s.currentMs=0;
+  s.a.push(i);
+  s.run=isRight(n)?0:s.run+1;
+  const group=stats()[questions[n].g];
+  const failed=group.n===group.size&&group.right<minRight(group.size);
+  if(s.run>=3)s.reason='streak';
+  else if(failed)s.reason='threshold';
+  else if(s.a.length===total)s.reason='complete';
+  s.done=!!s.reason;
+  if(!s.done && group.n===group.size)appendGroup(group.g+1);
+  s.done?report():ask();
+}
+function finish(){
+  if(!active||!s.a.length)return;
+  stopClock();
+  if(confirm('未测题目计零，提前交卷会影响估算。确定结束吗？')){
+    s.done=true;s.reason='manual';report();
+  }else startClock();
+}
+document.addEventListener('keydown',e=>{
+  if(!active||info.open||e.ctrlKey||e.metaKey||e.altKey)return;
+  const i=[' ','a','b','c','d'].indexOf(e.key.toLowerCase());
+  if(i>=0){
+    e.preventDefault();
+    if(!e.repeat)pick(i-1);
+  }
+});
+function pct(right,n){
+  return (Math.round(right/n*1000)/10)+'%';
+}
+function scoreWords(all){
+  const domains=names.map(name=>({name,n:0,right:0}));
+  const reviews=[];
+  const misses=new Set();
+  all.forEach((t,i)=>{
+    if(t.first<0)return;
+    reviews.push({t,i,passed:isRight(i)});
+    if(!isRight(i))misses.add(t.first);
+  });
+  const credits=newCounts.map(()=>0);
+  all.forEach((t,i)=>{
+    if(t.first>=0)return;
+    domains[t.d].n++;
+    if(isRight(i)&&!misses.has(i)){
+      domains[t.d].right++;
+      credits[t.g]+=3;
+    }else if(!isRight(i)&&s.a[i]>=0)credits[t.g]--;
+  });
+  const raw=credits.reduce((sum,credit,g)=>sum+credit*1000/(3*newCounts[g]),0);
+  return {domains,reviews,retained:reviews.length-misses.size,
+    seen:all.length-reviews.length,v:Math.max(0,Math.round(raw/100)*100)};
+}
+function report(){
+  hideClock();
+  active=false;
+  const n=s.a.length,all=questions.slice(0,n);
+  const groups=stats().filter(x=>x.n);
+  const final=groups[groups.length-1];
+  const right=groups.reduce((a,x)=>a+x.right,0);
+  const bad=groups.reduce((a,x)=>a+x.bad,0),skip=n-right-bad;
+  const {domains,reviews,retained,seen,v}=scoreWords(all);
+  const messages={
+    complete:'已完成全部 12 组',
+    manual:'已提前交卷',
+    streak:`连续 3 题未答对，测试在第 ${final.g+1} 组第 ${final.n} 题结束。`,
+    threshold:`第 ${final.g+1} 组答对 ${final.right} / ${final.size} 题（${pct(final.right,final.size)}），未达到 ${minRight(final.size)} 题，测试结束。`
+  };
+  app.innerHTML=`<div class="panel result"><div class="card">
+    <div class="center">
+      <div class="stop">${messages[s.reason]}</div>
+      <small>已答 ${n} / ${total} 题　·　总用时 ${clockText(s.elapsedMs)}</small>
+      <h1><em>${v?v.toLocaleString():'不足 100'}</em> 词</h1>
+      估算识别词汇量
+      <p>答对 ${right}　选错 ${bad}　不会 ${skip}${s.timeouts.length?`<br><span class="muted">“不会”中有 ${s.timeouts.length} 题超时</span>`:''}</p>
+    </div>
+    <p class="muted">共测了 ${seen} 个不同的词。${seen<uniqueTotal?'未测的 '+(uniqueTotal-seen)+' 个词计零，结果可能偏低。':''}${v===12000?'已达到本测试上限。':''}题库未经校准，估算仅供参考。</p>
+    <section class="recheck">
+      <h2>交叉复测</h2>
+      ${reviews.length?`
+        <div class="row"><b>两次都答对</b><strong>${retained} / ${reviews.length} · ${pct(retained,reviews.length)}</strong></div>
+        <p class="muted">首次答对的词中，抽测了 ${reviews.length} 个。${reviews.length===retained?'复测全部答对。':(reviews.length-retained)+' 个词复测未答对，已撤销原分。'}</p>
+        <details><summary>查看复测明细</summary>
+        ${reviews.map(({t,i,passed})=>`<div class="row review">
+          <b>${t.w} · ${t.m}</b><span class="muted">第 ${t.source+1} → ${t.g+1} 组</span>
+          <span class="${passed?'kept':'missed'}">${passed?'再次答对':s.timeouts.includes(i)?'超时（不会）':s.a[i]<0?'不会':'误选 '+t.o[s.a[i]]}</span></div>`).join('')}
+        </details>`:'<p class="muted">本次尚未答到复测题。</p>'}
+    </section>
+    <h2>各领域答对率</h2>
+    <p class="muted">每个词只统计一次。抽到复测的词，两次都答对才算对。</p>
+    ${domains.map(({name,n,right})=>`<div class="row"><b>${name}</b><span>${n?right+' / '+n+' · '+pct(right,n):'未测'}</span></div>
+      <div class="track"><div style="width:${n?right/n*100:0}%"></div></div>`).join('')}
+    <details class="groupstats" open><summary>各组表现</summary>
+      <p class="muted">按当组所有作答计算，含新题和复测题。</p>
+      <table><thead><tr><th>组别</th><th>答对 / 已答</th><th>答对率</th><th>状态</th></tr></thead><tbody>
+      ${groups.map(x=>{
+        const full=x.n===x.size,pass=x.right>=minRight(x.size);
+        const status=full?(pass?'达标':'未达标'):'未答完';
+        return `<tr class="${full&&!pass?'fail':''}"><td>第 ${x.g+1} 组</td><td>${x.right} / ${x.n}</td><td>${pct(x.right,x.n)}</td><td>${status}</td></tr>`;
+      }).join('')}</tbody></table>
+    </details>
+    <details class="mistakes"><summary>查看错题与不会的词（${bad+skip}）</summary>
+    ${all.map((t,i)=>isRight(i)?'':`<div class="row review"><b><small>第 ${t.g+1} 组${t.first>=0?' · 复测':''}</small>　${t.w}</b><span class="muted">${s.timeouts.includes(i)?'超时（不会）':s.a[i]<0?'不会':'误选 '+t.o[s.a[i]]}</span><em>${t.m}</em></div>`).join('')||'全部答对。'}</details>
+    <nav><button onclick="home()">回到首页</button><button class="primary" onclick="fresh()">再测一次 →</button></nav>
+  </div></div>`;
+  scrollTo(0,0);
+}
+home();
+</script></html>
