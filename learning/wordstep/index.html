@@ -152,6 +152,8 @@ const sizes=newCounts.map((count,g)=>count+repeats[g]);
 const uniqueTotal=newCounts.reduce((sum,count)=>sum+count,0);
 const total=sizes.reduce((a,b)=>a+b,0);
 const minRight=size=>Math.floor(size*3/5)+1;
+const halfSize=size=>Math.ceil(size/2);
+const plannedInDomain=(g,d)=>g<10?5:(s.extra.includes(d)===(g===10)?8:7);
 // Retire only this local file's four legacy progress entries.
 if(location.protocol==='file:'){
   try{for(let v=1;v<=4;v++)localStorage.removeItem('wordstep-v'+v)}catch{}
@@ -221,7 +223,7 @@ function saveProgress(){
   if(!s||s.done){storeDel(PROG_KEY);return}
   const extra=ticking!==null?Math.min(limit-s.currentMs,Math.max(0,performance.now()-started)):0;
   storeSet(PROG_KEY,{
-    v:1,order:s.order,extra:s.extra,a:s.a,run:s.run,
+    v:1,order:s.order,extra:s.extra,a:s.a,times:s.times,fastPassed:s.fastPassed,run:s.run,
     elapsedMs:Math.round(s.elapsedMs+extra),
     currentMs:Math.round(Math.max(0,Math.min(limit-100,s.currentMs+extra))),
     timeouts:s.timeouts
@@ -250,8 +252,14 @@ function loadProgress(){
     rebuilt.push(unpack(entry));
   }
   const timeouts=Array.isArray(d.timeouts)?d.timeouts.filter(i=>Number.isInteger(i)&&i>=0&&i<d.a.length):[];
+  const times=Array.isArray(d.times)&&d.times.length===d.a.length
+    ?d.times.map(v=>Number.isFinite(v)&&v>=0?Math.min(limit,Math.round(v)):0)
+    :Array(d.a.length).fill(0);
+  const fastPassed=Array.isArray(d.fastPassed)
+    ?[...new Set(d.fastPassed.filter(g=>Number.isInteger(g)&&g>=0&&g<levels.length))].sort((a,b)=>a-b)
+    :[];
   s={
-    order:d.order,extra:d.extra,a:d.a,run,done:false,reason:'',saved:false,
+    order:d.order,extra:d.extra,a:d.a,times,fastPassed,run,done:false,reason:'',saved:false,
     elapsedMs:Math.max(0,Number(d.elapsedMs)||0),
     currentMs:Math.max(0,Math.min(limit-100,Number(d.currentMs)||0)),
     timeouts
@@ -347,28 +355,54 @@ function unpack([g,source,d,j,first,perm]){
   const [w,...options]=levels[source][d][j];
   return {g,source,d,j,first,w,m:options[0],o:perm.map(k=>options[k])};
 }
+function placeReviewSlots(size,reqs){
+  const r=reqs.length;
+  if(!r)return [];
+  const sorted=[...reqs].sort((a,b)=>a-b);
+  for(let attempt=0;attempt<40;attempt++){
+    const slots=shuffle(range(size-r+1)).slice(0,r).sort((a,b)=>a-b).map((k,i)=>k+i);
+    if(slots.every((slot,k)=>slot>=sorted[k]))return slots;
+  }
+  const slots=[];
+  for(let k=0;k<r;k++){
+    const lo=Math.max(sorted[k],k?slots[k-1]+2:0);
+    const hi=size-1-2*(r-1-k);
+    slots.push(lo+Math.floor(Math.random()*(hi-lo+1)));
+  }
+  return slots;
+}
 function appendGroup(g){
   // Split the last 60 new words evenly across domains, with complementary 8/7 quotas.
   const freshWords=[];
   levels[g].forEach((block,d)=>{
-    const take=g<10?5:(s.extra.includes(d)===(g===10)?8:7);
+    const take=plannedInDomain(g,d);
     for(const j of shuffle(range(block.length)).slice(0,take))freshWords.push([g,d,j,-1]);
   });
   const queue=shuffle(freshWords);
-  const used=new Set(questions.map(t=>t.first).filter(i=>i>=0));
-  const eligible=shuffle(range(s.a.length).filter(i=>{
-    const t=questions[i];
-    return t.first===-1 && t.g>=g-2 && t.g<g && isRight(i) && !used.has(i);
-  }));
-  // Random positions with at least one new question between two reviews.
-  const slots=shuffle(range(sizes[g]-repeats[g]+1)).slice(0,repeats[g])
-    .sort((a,b)=>a-b).map((k,i)=>k+i);
-  for(const slot of slots){
-    const index=eligible.findIndex(i=>s.a.length+slot-i-1>=10);
-    if(index<0)throw Error('缺少符合间隔条件的复测词');
-    const [first]=eligible.splice(index,1);
-    const t=questions[first];
-    queue.splice(slot,0,[t.g,t.d,t.j,first]);
+  const count=repeats[g];
+  if(count){
+    const used=new Set(questions.map(t=>t.first).filter(i=>i>=0));
+    // Prefer previously correct words that took longer to answer (random tie-break).
+    const eligible=shuffle(range(s.a.length).filter(i=>{
+      const t=questions[i];
+      return t.first===-1 && t.g>=g-2 && t.g<g && isRight(i) && !used.has(i);
+    })).sort((a,b)=>(s.times[b]||0)-(s.times[a]||0));
+    if(eligible.length<count)throw Error('缺少符合条件的复测词');
+    const chosen=eligible.slice(0,count).map(first=>({first,req:Math.max(0,11+first-s.a.length)}));
+    const slots=placeReviewSlots(sizes[g],chosen.map(x=>x.req));
+    const free=[...slots];
+    const placed=[];
+    for(const item of [...chosen].sort((a,b)=>b.req-a.req)){
+      const valid=free.filter(slot=>slot>=item.req);
+      const slot=valid[Math.floor(Math.random()*valid.length)];
+      free.splice(free.indexOf(slot),1);
+      placed.push({slot,first:item.first});
+    }
+    placed.sort((a,b)=>a.slot-b.slot);
+    for(const {slot,first} of placed){
+      const t=questions[first];
+      queue.splice(slot,0,[t.g,t.d,t.j,first]);
+    }
   }
   for(const [source,d,j,first] of queue){
     let perm=shuffle(range(4));
@@ -407,7 +441,7 @@ function home(){
 }
 function fresh(){
   if(s&&!s.done&&!confirm('重新开始会放弃当前未完成的进度，上次测试摘要不受影响。确定吗？'))return;
-  s={order:[],extra:shuffle(range(4)).slice(0,2),a:[],run:0,done:false,reason:'',saved:false,elapsedMs:0,currentMs:0,timeouts:[]};
+  s={order:[],extra:shuffle(range(4)).slice(0,2),a:[],times:[],fastPassed:[],run:0,done:false,reason:'',saved:false,elapsedMs:0,currentMs:0,timeouts:[]};
   questions=[];
   appendGroup(0);
   saveProgress();
@@ -438,7 +472,7 @@ function ask(){
   const n=s.a.length,t=questions[n],g=t.g,groups=stats(),current=groups[g];
   const prev=g>0&&current.n===0?groups[g-1]:null;
   const warning=s.run===2?'再有 1 题未答对，测试就会结束':'连续 3 题未答对即结束';
-  const notice=s.timeouts.includes(n-1)?'上题超时，已计为“不会”。':prev?`上组答对 ${prev.right}/${prev.size} 题。`:'';
+  const notice=s.timeouts.includes(n-1)?'上题超时，已计为“不会”。':prev?`上组答对 ${prev.right}/${prev.n} 题。`:'';
   app.innerHTML=`<div class="panel quiz">
     <div class="quizTop"><b>第 ${g+1} / ${sizes.length} 组</b><span>本组第 ${current.n+1} / ${current.size} 题</span><button onclick="home()">Ⅱ 暂停</button></div>
     <div class="track"><div style="width:${current.n/current.size*100}%"></div></div>
@@ -460,16 +494,26 @@ function pick(i){
   last=Date.now();
   const n=s.a.length;
   if(s.currentMs>=limit){i=-1;s.timeouts.push(n)}
+  const spent=Math.round(Math.max(0,Math.min(limit,s.currentMs)));
   s.currentMs=0;
   s.a.push(i);
+  s.times.push(spent);
   s.run=isRight(n)?0:s.run+1;
   const group=stats()[questions[n].g];
   const failed=group.n===group.size&&group.right<minRight(group.size);
+  const fastPass=group.n===halfSize(group.size)&&group.right===group.n;
+  const groupDone=fastPass||(group.n===group.size&&!failed);
+  const isLastGroup=group.g===levels.length-1;
+  if(fastPass){
+    s.fastPassed.push(group.g);
+    s.order.splice(s.a.length);
+    questions.splice(s.a.length);
+  }
   if(s.run>=3)s.reason='streak';
   else if(failed)s.reason='threshold';
-  else if(s.a.length===total)s.reason='complete';
+  else if(groupDone&&isLastGroup)s.reason='complete';
   s.done=!!s.reason;
-  if(!s.done && group.n===group.size)appendGroup(group.g+1);
+  if(!s.done&&groupDone)appendGroup(group.g+1);
   if(!s.done)saveProgress();
   s.done?report():ask();
 }
@@ -501,17 +545,29 @@ function scoreWords(all){
     if(!isRight(i))misses.add(t.first);
   });
   const credits=newCounts.map(()=>0);
+  const freshByGroup=levels.map(()=>[0,0,0,0]);
   all.forEach((t,i)=>{
     if(t.first>=0)return;
     domains[t.d].n++;
+    freshByGroup[t.g][t.d]++;
     if(isRight(i)&&!misses.has(i)){
       domains[t.d].right++;
       credits[t.g]+=3;
     }else if(!isRight(i)&&s.a[i]>=0)credits[t.g]--;
   });
+  let exempt=0;
+  for(const g of s.fastPassed){
+    for(let d=0;d<4;d++){
+      const add=Math.max(0,plannedInDomain(g,d)-freshByGroup[g][d]);
+      exempt+=add;
+      domains[d].n+=add;
+      domains[d].right+=add;
+      credits[g]+=add*3;
+    }
+  }
   const raw=credits.reduce((sum,credit,g)=>sum+credit*1000/(3*newCounts[g]),0);
   return {domains,reviews,retained:reviews.length-misses.size,
-    seen:all.length-reviews.length,v:Math.max(0,Math.round(raw/100)*100)};
+    seen:all.length-reviews.length,exempt,v:Math.max(0,Math.round(raw/100)*100)};
 }
 function report(){
   hideClock();
@@ -521,7 +577,8 @@ function report(){
   const final=groups[groups.length-1];
   const right=groups.reduce((a,x)=>a+x.right,0);
   const bad=groups.reduce((a,x)=>a+x.bad,0),skip=n-right-bad;
-  const {domains,reviews,retained,seen,v}=scoreWords(all);
+  const {domains,reviews,retained,seen,exempt,v}=scoreWords(all);
+  const untested=uniqueTotal-seen-exempt;
   if(!s.saved){
     saveLastSummary({
       at:Date.now(),vocab:v,n,seen,right,bad,skip,
@@ -547,7 +604,7 @@ function report(){
       估算识别词汇量
       <p>答对 ${right}　选错 ${bad}　不会 ${skip}${s.timeouts.length?`<br><span class="muted">“不会”中有 ${s.timeouts.length} 题超时</span>`:''}</p>
     </div>
-    <p class="muted">共测了 ${seen} 个不同的词。${seen<uniqueTotal?'未测的 '+(uniqueTotal-seen)+' 个词计零，结果可能偏低。':''}${v===12000?'已达到本测试上限。':''}题库未经校准，估算仅供参考。</p>
+    <p class="muted">共测了 ${seen} 个不同的词。${untested>0?'未测的 '+untested+' 个词计零，结果可能偏低。':''}${v===12000?'已达到本测试上限。':''}题库未经校准，估算仅供参考。</p>
     <section class="recheck">
       <h2>交叉复测</h2>
       ${reviews.length?`
@@ -567,9 +624,9 @@ function report(){
       <p class="muted">按当组所有作答计算，含新题和复测题。</p>
       <table><thead><tr><th>组别</th><th>答对 / 已答</th><th>答对率</th><th>状态</th></tr></thead><tbody>
       ${groups.map(x=>{
-        const full=x.n===x.size,pass=x.right>=minRight(x.size);
-        const status=full?(pass?'达标':'未达标'):'未答完';
-        return `<tr class="${full&&!pass?'fail':''}"><td>第 ${x.g+1} 组</td><td>${x.right} / ${x.n}</td><td>${pct(x.right,x.n)}</td><td>${status}</td></tr>`;
+        const fast=s.fastPassed.includes(x.g),full=x.n===x.size,pass=x.right>=minRight(x.size);
+        const status=fast?'达标':full?(pass?'达标':'未达标'):'未答完';
+        return `<tr class="${!fast&&full&&!pass?'fail':''}"><td>第 ${x.g+1} 组</td><td>${x.right} / ${x.n}</td><td>${pct(x.right,x.n)}</td><td>${status}</td></tr>`;
       }).join('')}</tbody></table>
     </details>
     <details class="mistakes"><summary>查看错题与不会的词（${bad+skip}）</summary>
