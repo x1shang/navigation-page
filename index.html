@@ -360,7 +360,7 @@
     <p class="status" id="status">…<span class="tz"> · 北京时间</span></p>
   </header>
 
-  <!-- 磁贴：默认在每个 8×5 棋盘上随机切成 8 块矩形，正好铺满 -->
+  <!-- 磁贴：默认在每个 8×5 棋盘上随机切成 7 块矩形，正好铺满 -->
   <div class="stage" id="stage" aria-label="入口磁贴">
 
     <a class="tile" href="./learning/" data-id="learning" style="--accent:#ff6ec7" draggable="false">
@@ -413,18 +413,6 @@
       <span class="handle" title="拖动调整大小，双击复位"></span>
     </a>
 
-    <a class="tile" href="https://live.x1shang.top/" target="_blank" rel="noopener"
-       data-id="campus" style="--accent:#4ade80" draggable="false">
-      <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"
-        stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
-        <rect x="7" y="12" width="34" height="22" rx="2.5"/>
-        <path d="M19 40h10"/><path d="M24 34v6"/>
-        <path d="M13 20h10"/><path d="M13 26h15"/>
-      </svg></span>
-      <span class="txt"><span class="label">校园工作台</span><span class="sub">SJTU Campus Intelligence</span></span>
-      <span class="handle" title="拖动调整大小，双击复位"></span>
-    </a>
-
     <a class="tile" href="https://space.bilibili.com/695603904" target="_blank" rel="noopener"
        data-id="bilibili" style="--accent:#fb7299" draggable="false">
       <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"
@@ -467,7 +455,6 @@
     <div class="repos">
       <a class="repo" href="https://github.com/x1shang/Wetbulb-Calculator" target="_blank" rel="noopener"><span class="rtext"><span class="rname">Wetbulb-Calculator</span><span class="rdesc">RDFZ 降水相态研究组的科研级气象工具：湿球与露点温度双向计算，集成 14 种国际公式</span></span><span class="rmeta">GitHub ↗</span></a>
       <a class="repo" href="https://github.com/x1shang/Aippt" target="_blank" rel="noopener"><span class="rtext"><span class="rname">Aippt</span><span class="rdesc">a handy &amp; lite-sized tool using api to generate .pptx from .md files</span></span><span class="rmeta">GitHub ↗</span></a>
-      <a class="repo" href="https://github.com/x1shang/frocloud-DIYPCmarket" target="_blank" rel="noopener"><span class="rtext"><span class="rname">frocloud-DIYPCmarket</span><span class="rdesc">自 25 年 8 月以来的 DIY 市场行情档案，内含 GPU / CPU 天梯图</span></span><span class="rmeta">GitHub ↗</span></a>
       <a class="repo" href="https://github.com/x1shang/Chariot_strom_of_gear" target="_blank" rel="noopener"><span class="rtext"><span class="rname">Chariot_strom_of_gear</span><span class="rdesc">Arduino source code and related files for the student mechanical competition project</span></span><span class="rmeta">GitHub ↗</span></a>
       <a class="repo" href="https://github.com/x1shang/dsh-koin-lily-news" target="_blank" rel="noopener"><span class="rtext"><span class="rname">dsh-koin-lily-news</span><span class="rdesc">菲奖级白河乡资讯DSH插件</span></span><span class="rmeta">GitHub ↗</span></a>
       <a class="repo" href="https://github.com/x1shang/complex-sweeper-helper" target="_blank" rel="noopener"><span class="rtext"><span class="rname">complex-sweeper-helper</span><span class="rdesc">复扫雷 Complexweeper 的 AI 助手：读窗口 → 识别棋盘 → 5 态约束求解 → 概率热力图</span></span><span class="rmeta">GitHub ↗</span></a>
@@ -585,7 +572,7 @@
     let c = clamp(Math.floor((avail + gap) / (u + gap)), 4, 8);
     if (c % 2) c -= 1;
     cols = c;
-    rows = Math.max(5, Math.ceil((tiles.length * 40 / 8) / cols));   // 8 块正好铺满 8×5 = 40 格
+    rows = Math.max(5, Math.ceil((tiles.length * 40 / 7) / cols));   // 7 块正好铺满 8×5 = 40 格
   }
 
   // 把 cols×rows 的棋盘用随机「断头台切割」切成 n 个矩形，保证每块 ≥2×2 且正好铺满
@@ -677,7 +664,7 @@
   }
 
   /* —— 排版状态：默认每次随机；勾了「记住我的排布」才用 localStorage —— */
-  const LS = 'hub.tiles.v5', SS = 'hub.session.v5', RM = 'hub.remember.v3';
+  const LS = 'hub.tiles.v6', SS = 'hub.session.v6', RM = 'hub.remember.v3';
   const remember = document.getElementById('remember');
   const parse = (s) => { try { return JSON.parse(s || 'null'); } catch { return null; } };
   try { remember.checked = localStorage.getItem(RM) === '1'; } catch {}
