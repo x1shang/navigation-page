@@ -272,6 +272,10 @@
 
   .badge{position:absolute;top:10px;right:10px;padding:2px 8px;border-radius:99px;font-size:10.5px;
          letter-spacing:.04em;color:var(--badge);border:1px solid var(--badge-line);background:var(--badge-bg)}
+  .tile[data-tip] .badge{visibility:hidden}
+  .tile[data-w="1"] .badge{top:4px;right:5px;padding:1px 6px;line-height:1.2}
+  .tile[data-w="1"] .badge + .ico{margin-top:14px}
+  .tile[data-h="1"]:not([data-w="1"]) .badge + .ico{width:clamp(24px,calc(var(--u) - 52px),40px)}
   .tile.todo{--accent:var(--todo-accent);cursor:not-allowed;
              background:repeating-linear-gradient(135deg,var(--todo-stripe) 0 10px,transparent 10px 20px),var(--tile)}
   .tile.todo .ico{opacity:.62}
@@ -383,7 +387,9 @@
       <span class="handle" title="拖动调整大小，双击复位"></span>
     </a>
 
-    <a class="tile" href="./threebody/" data-id="threebody" style="--accent:#a78bfa" draggable="false">
+    <a class="tile" href="https://wangyuanchuan2022.github.io/threebody-simulator/" target="_blank" rel="noopener"
+       data-id="threebody" style="--accent:#a78bfa" draggable="false" aria-label="三体 · 地表观测站（外链，新标签页打开）">
+      <span class="badge">外链</span>
       <span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"
         stroke-width="2.5" stroke-linejoin="round">
         <circle cx="24" cy="24" r="5.5"/>
